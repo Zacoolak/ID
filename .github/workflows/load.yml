@@ -32,7 +32,7 @@ jobs:
           # --- TODO: studenci uzupełniają poniższe trzy wartości ---
           BQ_PROJECT_ID: "crucial-bonito-514713-r5"
           BQ_DATASET: "ID"
-          BQ_TABLE: "test"
+          BQ_TABLE: "models,users,cars,rents"
         run: python extract_load.py
 
       - name: Clean up key file
