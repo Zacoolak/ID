@@ -1,0 +1,8 @@
+version: 2
+ 
+sources:
+  - name: raw_parquet
+    database: project-9b72915f-c4b8-4b28-b86
+    schema: raw_parquet
+    tables:
+      - name: raw_transakcje
