@@ -10,7 +10,7 @@ BQ_DATASET = os.environ["BQ_DATASET"]
 # Lista tabel w kolejności PK -> FK z pliku load.yml
 TABLES = [t.strip() for t in os.environ["TABLES"].split(",") if t.strip()]
 INCREMENTAL_COLUMN = "updated_at"
-LOAD_MODE = os.environ.get("LOAD_MODE", "incremental")
+LOAD_MODE = os.environ.get("LOAD_MODE", "full_refresh")
 
 
 def get_last_loaded_timestamp(bq_client: bigquery.Client, table_ref: str):
