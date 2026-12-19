@@ -33,8 +33,5 @@ jobs:
           BQ_PROJECT_ID: "crucial-bonito-514713-r5"
           BQ_DATASET: "ID"
           TABLES: "models,users,cars,rents"
+          LOAD_MODE: "full_refresh"
         run: python extract_load.py
-
-      - name: Clean up key file
-        if: always()
-        run: rm -f gcp-key.json
