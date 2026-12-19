@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: trf_models_scd1
+    description: "Ostatnia, aktualna wersja każdego modelu samochodu (SCD typu 1)."
+    columns:
+      - name: id
+        description: "Klucz biznesowy modelu samochodu (unikalny w SCD typu 1)."
+        data_tests:
+          - unique
+          - not_null
+      - name: Model
+        description: "Nazwa modelu samochodu."
+        data_tests:
+          - not_null
+      - name: PricePerDay
+        description: "Aktualna stawka dobowa wypożyczenia modelu."
+        data_tests:
+          - not_null
+      - name: updated_at
+        description: "Data i godzina ostatniej modyfikacji rekordu w bazie źródłowej."
+        data_tests:
+          - not_null
+
+
+  - name: trf_models_scd2
+    description: "Historia zmian modeli samochodów z przedziałami obowiązywania (SCD typu 2)."
+    columns:
+      - name: models_sk
+        description: "Klucz zastępczy (surrogate key) wersji rekordu generowany funkcją MD5."
+        data_tests:
+          - unique
+          - not_null
+      - name: id
+        description: "Klucz biznesowy modelu samochodu (może się powtarzać w kolejnych wersjach historycznych)."
+
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('trf_models_scd1')
+                field: id
+      - name: Model
+        description: "Nazwa modelu samochodu obowiązująca w danej wersji."
+        data_tests:
+          - not_null
+      - name: PricePerDay
+        description: "Stawka dobowa wypożyczenia obowiązująca w danym przedziale czasu."
+        data_tests:
+          - not_null
+      - name: valid_from
+        description: "Data początku obowiązywania wersji rekordu."
+        data_tests:
+          - not_null
+      - name: valid_to
+        description: "Data końca obowiązywania wersji rekordu (NULL dla wersji aktualnie aktywnej)."
+      - name: is_active
+        description: "Flaga logiczna wskazująca aktualnie obowiązującą wersję rekordu."
+        data_tests:
+          - not_null
+
+  - name: trf_models_scd2_uf
+    description: "User-friendly wersja SCD typu 2 rozszerzona o dzienny zakres dat (jeden wiersz na model i dzień)."
+    columns:
+      - name: id
+        description: "Klucz biznesowy modelu samochodu."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('trf_models_scd2')
+                field: id
+      - name: Model
+        description: "Nazwa modelu samochodu w danym dniu."
+        data_tests:
+          - not_null
+
+      - name: PricePerDay
+        description: "Stawka dobowa wypożyczenia obowiązująca w danym dniu."
+        data_tests:
+          - not_null
+      - name: valid_from
+        description: "Data początku obowiązywania wersji rekordu."
+        data_tests:
+          - not_null
+      - name: valid_to
+        description: "Data końca obowiązywania wersji rekordu (NULL dla wersji aktualnie aktywnej)."
+      - name: is_active
+        description: "Flaga logiczna informująca, czy wersja jest aktualnie aktywna."
+        data_tests:
+          - not_null
+      - name: reference_date
+        description: "Data kalendarzowa migawki wygenerowana z zakresu dat."
+        data_tests:
+          - not_null
