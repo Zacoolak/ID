@@ -1,0 +1,7 @@
+sources:
+  - name: landing
+    database: crucial-bonito-514713-r5
+    schema: ID
+    tables:
+      - name: models
+        identifier: models
